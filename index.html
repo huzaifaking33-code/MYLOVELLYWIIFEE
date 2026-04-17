@@ -16,12 +16,6 @@
 
     h1 {
       color: white;
-      font-size: 28px;
-    }
-
-    p {
-      color: white;
-      font-size: 18px;
     }
 
     .box {
@@ -33,26 +27,17 @@
       border-radius: 20px;
       border: none;
       text-align: center;
-      outline: none;
       width: 70%;
-      max-width: 250px;
     }
 
     button {
       padding: 12px 25px;
-      border: none;
       border-radius: 20px;
+      border: none;
       background: white;
       color: hotpink;
+      margin-top: 10px;
       cursor: pointer;
-      margin-top: 15px;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-
-    button:hover {
-      background: hotpink;
-      color: white;
     }
 
     #content {
@@ -67,170 +52,237 @@
     }
 
     .gallery {
-      margin-top: 30px;
       display: none;
+    }
+
+    .photo {
+      margin-bottom: 20px;
     }
 
     img {
       width: 80%;
       max-width: 250px;
       border-radius: 20px;
-      margin: 10px;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    }
-
-    .error {
-      color: red;
       margin-top: 10px;
     }
 
-    /* 💞 COUNTER CARD */
+    .caption {
+      color: white;
+      font-style: italic;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: 0.5s;
+    }
+
+    .caption.show {
+      opacity: 1;
+      max-height: 100px;
+    }
+
+    /* 💞 COUNTER */
     #counterBox {
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.2);
       border-radius: 20px;
       padding: 15px;
       margin: 20px auto;
       width: 80%;
       max-width: 300px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
-
-    #counterBox .label {
-      font-size: 14px;
-      color: white;
-      opacity: 0.8;
-      margin-bottom: 5px;
     }
 
     #counter {
       color: white;
-      font-size: 20px;
       font-weight: bold;
     }
 
-    /* 💕 FLOATING HEARTS */
+    /* 💕 FLOAT HEARTS */
     .heart {
       position: fixed;
       bottom: -20px;
-      color: white;
-      font-size: 20px;
       animation: floatUp 5s linear infinite;
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0); opacity: 1; }
       100% { transform: translateY(-800px); opacity: 0; }
     }
+
+    /* 💥 BURST HEARTS */
+    .burst-heart {
+      position: fixed;
+      font-size: 20px;
+      pointer-events: none;
+      animation: burst 1s ease forwards;
+    }
+
+    @keyframes burst {
+      100% {
+        transform: scale(2) translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+
+    /* 📸 FULLSCREEN */
+    #fullscreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #fullscreen img {
+      width: 90%;
+      max-width: 400px;
+      border-radius: 20px;
+    }
+
   </style>
 </head>
 
 <body>
 
-  <!-- 🎵 MUSIC -->
-  <audio id="bgMusic" loop>
-    <source src="song.mp3" type="audio/mpeg">
-  </audio>
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
 
-  <!-- 🔐 LOGIN -->
-  <div class="box" id="loginBox">
-    <h1>🔐 Enter Password</h1>
-    <input type="password" id="password" placeholder="Enter password">
-    <br>
-    <button onclick="checkPassword()">Enter</button>
-    <div class="error" id="error"></div>
+<div class="box" id="loginBox">
+  <h1>🔐 Enter Password</h1>
+  <input type="password" id="password">
+  <br>
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div id="content">
+  <h1>Hey Nidu 💖</h1>
+  <p id="loveText"></p>
+
+  <div id="counterBox">
+    <p>💞 Time with you</p>
+    <p id="counter"></p>
   </div>
 
-  <!-- 💖 MAIN CONTENT -->
-  <div id="content">
-    <h1>Hey Nidu 💖</h1>
+  <div class="gallery" id="gallery">
 
-    <p id="loveText"></p>
-
-    <!-- 💞 PRETTY COUNTER -->
-    <div id="counterBox">
-      <p class="label">💞 Time with you</p>
-      <p id="counter"></p>
+    <div class="photo">
+      <img src="photo1.png" onclick="toggleCaption(this, event)">
+      <p class="caption">In your smile, I found my home 💖</p>
     </div>
 
-    <p>🎵 A song for you 💕</p>
-
-    <div class="gallery" id="gallery">
-      <h2 style="color:white;">YOUUU 💕</h2>
-
-      <img src="photo1.png">
-      <img src="photo2.png">
-      <img src="photo3.png">
-
-      <h3 style="color:white;">Always you ❤️</h3>
+    <div class="photo">
+      <img src="photo2.png" onclick="toggleCaption(this, event)">
+      <p class="caption">You are the calm my heart was searching for 🌙</p>
     </div>
+
+    <div class="photo">
+      <img src="photo3.png" onclick="toggleCaption(this, event)">
+      <p class="caption">Every moment with you feels like forever done right ✨</p>
+    </div>
+
   </div>
+</div>
 
-  <script>
-    function checkPassword() {
-      let pass = document.getElementById("password").value;
+<div id="fullscreen" onclick="closeFullscreen()">
+  <img id="fullImg">
+</div>
 
-      if (pass === "23rdnovember") {
-        document.getElementById("loginBox").style.display = "none";
-        document.getElementById("content").style.display = "block";
-        document.getElementById("gallery").style.display = "block";
+<script>
+function checkPassword() {
+  let pass = document.getElementById("password").value;
 
-        typeText();
-        updateCounter();
-        document.getElementById("bgMusic").play();
-      } else {
-        document.getElementById("error").innerText = "Wrong password ❌";
-      }
+  if (pass === "23rdnovember") {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    document.getElementById("gallery").style.display = "block";
+
+    typeText();
+    updateCounter();
+    document.getElementById("bgMusic").play();
+  }
+}
+
+function typeText() {
+  let text = "I LOVE YOU SO MUCH 💖";
+  let i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      document.getElementById("loveText").innerHTML += text[i];
+      i++;
+      setTimeout(typing, 70);
     }
+  }
+  typing();
+}
 
-    function typeText() {
-      let text = "I LOVE YOU SO MUCH 💖";
-      let i = 0;
-      let speed = 70;
+function updateCounter() {
+  let start = new Date("November 23, 2025").getTime();
+  let now = new Date().getTime();
 
-      function typing() {
-        if (i < text.length) {
-          document.getElementById("loveText").innerHTML += text.charAt(i);
-          i++;
-          setTimeout(typing, speed);
-        }
-      }
+  let diff = now - start;
 
-      typing();
-    }
+  let days = Math.floor(diff / (1000*60*60*24));
+  let hours = Math.floor((diff/(1000*60*60))%24);
+  let minutes = Math.floor((diff/(1000*60))%60);
 
-    function updateCounter() {
-      let startDate = new Date("November 23, 2025 00:00:00").getTime();
-      let now = new Date().getTime();
+  document.getElementById("counter").innerHTML =
+    days + "d 💖 " + hours + "h 💕 " + minutes + "m";
+}
 
-      let diff = now - startDate;
+setInterval(updateCounter, 1000);
 
-      let days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      let minutes = Math.floor((diff / (1000 * 60)) % 60);
+function toggleCaption(img, event) {
+  let caption = img.nextElementSibling;
+  caption.classList.toggle("show");
 
-      document.getElementById("counter").innerHTML =
-        days + "d 💖 " + hours + "h 💕 " + minutes + "m";
-    }
+  openFullscreen(img);
+  createBurst(event);
+}
 
-    setInterval(updateCounter, 1000);
+function openFullscreen(img) {
+  document.getElementById("fullscreen").style.display = "flex";
+  document.getElementById("fullImg").src = img.src;
+}
 
-    function createHeart() {
-      let heart = document.createElement("div");
-      heart.classList.add("heart");
-      heart.innerHTML = "💖";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+function closeFullscreen() {
+  document.getElementById("fullscreen").style.display = "none";
+}
 
-      document.body.appendChild(heart);
+function createBurst(e) {
+  for (let i = 0; i < 10; i++) {
+    let h = document.createElement("div");
+    h.className = "burst-heart";
+    h.innerHTML = "💖";
 
-      setTimeout(() => {
-        heart.remove();
-      }, 5000);
-    }
+    h.style.left = e.clientX + "px";
+    h.style.top = e.clientY + "px";
 
-    setInterval(createHeart, 300);
-  </script>
+    let x = (Math.random() - 0.5) * 200 + "px";
+    let y = (Math.random() - 0.5) * 200 + "px";
+
+    h.style.setProperty("--x", x);
+    h.style.setProperty("--y", y);
+
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 1000);
+  }
+}
+
+/* floating hearts */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},300);
+
+</script>
 
 </body>
 </html>
